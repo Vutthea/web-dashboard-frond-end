@@ -79,7 +79,7 @@ export default tseslint.config({
                 "requirePragma": false,
                 "semi": true,
                 "singleQuote": true,
-                "tabWidth": 4,
+                "tabWidth": 2,
                 "trailingComma": "none",
                 "useTabs": true,
                 "singleAttributePerLine": true

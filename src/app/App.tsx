@@ -13,6 +13,8 @@ import MainThemeProvider from '../contexts/MainThemeProvider';
 import store from '@/store/store';
 import routes from '@/configs/routesConfig';
 import AppContext from '@/contexts/AppContext';
+import { testApi } from '../services/api';
+import { useEffect } from 'react';
 
 /**
  * The main App component.
@@ -21,6 +23,20 @@ function App() {
 	const AppContextValue = {
 		routes
 	};
+
+	useEffect(() => {
+		const fetchData = async () => {
+			try {
+				console.log('Fetching API data...');
+				const data = await testApi();
+				console.log('API Response:', data);
+			} catch (err) {
+				console.error('API Error:', err);
+			}
+		};
+
+		fetchData();
+	}, []);
 
 	return (
 		<ErrorBoundary>
