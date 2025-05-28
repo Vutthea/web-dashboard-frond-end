@@ -30,7 +30,7 @@ React Vite-based admin panel for managing customers, payments, and services.
 2. Configure environment:
 
   ```bash
-  cp .env.local.example .env.local
+  cp .env.example .env
   ```
 
 3. Run dev server:
