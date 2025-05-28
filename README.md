@@ -1,33 +1,50 @@
+# Ninja Digital Marketing Admin Dashboard
 
-# Fuse React Versions
-## Available Versions
-- **Fuse React ViteJs** - Single Page Application (SPA)
-  - ViteJs offers a fast development experience with its instant server start and hot module replacement, making it ideal for SPAs where quick feedback and performance are crucial.
-- **Fuse React NextJs** - Server Side Rendering (SSR)
-  - NextJs excels in SSR by providing automatic static optimization and server-side rendering capabilities, which enhance SEO and initial load performance, making it perfect for dynamic web applications.
+React Vite-based admin panel for managing customers, payments, and services.
 
-## GitHub Branches
+## Features
 
-| | **ViteJs** | **NextJs** |
-|---------|------|----------|
-| **Demo** | [`vitejs-demo`](https://github.com/withinpixels/fuse-react/tree/vitejs-demo) [🌐](https://fuse-react-vitejs-demo.fusetheme.com) | [`nextjs-demo`](https://github.com/withinpixels/fuse-react/tree/nextjs-demo) [🌐](https://fuse-react-nextjs-demo.fusetheme.com) |
-| **Skeleton** | [`vitejs-skeleton`](https://github.com/withinpixels/fuse-react/tree/vitejs-skeleton) [🌐](https://fuse-react-vitejs-skeleton.fusetheme.com) | [`nextjs-skeleton`](https://github.com/withinpixels/fuse-react/tree/nextjs-skeleton) [🌐](https://fuse-react-nextjs-skeleton.fusetheme.com) |
-| **Development Demo** | [`vitejs-demo-dev`](https://github.com/withinpixels/fuse-react/tree/vitejs-demo-dev) [🌐](https://fuse-react-vitejs-demo-dev.fusetheme.com) | [`nextjs-demo-dev`](https://github.com/withinpixels/fuse-react/tree/nextjs-demo-dev) [🌐](https://fuse-react-nextjs-demo-dev.fusetheme.com) |
-| **Development Skeleton** | [`vitejs-skeleton-dev`](https://github.com/withinpixels/fuse-react/tree/vitejs-skeleton-dev) [🌐](https://fuse-react-vitejs-skeleton-dev.fusetheme.com) | [`nextjs-skeleton-dev`](https://github.com/withinpixels/fuse-react/tree/nextjs-skeleton-dev) [🌐](https://fuse-react-nextjs-skeleton-dev.fusetheme.com) |
+- Customer management (create/edit/view)
+- Payment tracking and invoicing
+- Service catalog management
+- Responsive layout with Fuse React UI
+- JWT authentication
 
+## Tech Stack
 
-## CLI Reference Links
+- React 19 + TypeScript
+- Vite 6
+- Fuse React (Material UI-based template)
+- Axios (API client)
+- React Router 7
+- Vitest (testing)
 
-- [ViteJs CLI Documentation](https://vitejs.dev/guide/cli.html)
- 
-- [NextJs CLI Documentation](https://nextjs.org/docs/api-reference/cli)
+## Setup
 
-## License
+1. Install dependencies:
 
-- [License Information](https://themeforest.net/licenses/terms/regular)
+  ```bash
+  npm install
+  ```
 
-## More
+2. Configure environment:
 
-- [Fuse Theme Official Website](https://fusetheme.com/)
+  ```bash
+  cp .env.local.example .env.local
+  ```
 
+3. Run dev server:
 
+  ```bash
+  npm run dev
+  ```
+
+## Deployment
+
+Staging deploys automatically on `main` branch push via GitHub Actions.
+
+## Environment Variables
+
+| Variable | Description | Example |
+| -------- | ------- | ------ |
+| `VITE_API_URL`| Backend API base URL | `http://localhost:3001/api` |
