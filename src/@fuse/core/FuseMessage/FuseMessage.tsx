@@ -91,9 +91,7 @@ function FuseMessage() {
 				className="FuseMessage-content"
 				message={
 					<div className="flex items-center">
-						{variantIcon[options.variant] && (
-							<FuseSvgIcon color="inherit">{variantIcon[options.variant]}</FuseSvgIcon>
-						)}
+						{variantIcon[options.variant] && <FuseSvgIcon color="inherit">{variantIcon[options.variant]}</FuseSvgIcon>}
 						<Typography className="mx-2">{options.message}</Typography>
 					</div>
 				}

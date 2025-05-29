@@ -190,11 +190,9 @@ function PaletteSelector(props: PaletteSelectorProps) {
 											setValue('palette.primary.dark', darken(ev.target.value, 0.2), {
 												shouldDirty: true
 											});
-											setValue(
-												'palette.primary.contrastText',
-												theme.palette.getContrastText(ev.target.value),
-												{ shouldDirty: true }
-											);
+											setValue('palette.primary.contrastText', theme.palette.getContrastText(ev.target.value), {
+												shouldDirty: true
+											});
 										}}
 										type="color"
 										variant="outlined"
@@ -221,11 +219,9 @@ function PaletteSelector(props: PaletteSelectorProps) {
 											setValue('palette.secondary.dark', darken(ev.target.value, 0.2), {
 												shouldDirty: true
 											});
-											setValue(
-												'palette.secondary.contrastText',
-												theme.palette.getContrastText(ev.target.value),
-												{ shouldDirty: true }
-											);
+											setValue('palette.secondary.contrastText', theme.palette.getContrastText(ev.target.value), {
+												shouldDirty: true
+											});
 										}}
 										type="color"
 										variant="outlined"

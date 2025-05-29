@@ -44,12 +44,7 @@ function FuseNavHorizontalLayout1(props: FuseNavigationProps) {
 
 	return (
 		<StyledList
-			className={clsx(
-				'navigation flex whitespace-nowrap p-0',
-				`active-${active}-list`,
-				dense && 'dense',
-				className
-			)}
+			className={clsx('navigation flex whitespace-nowrap p-0', `active-${active}-list`, dense && 'dense', className)}
 		>
 			{navigation.map((_item) => (
 				<FuseNavItem

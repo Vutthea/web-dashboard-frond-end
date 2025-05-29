@@ -82,11 +82,7 @@ function FuseNavHorizontalCollapse(props: FuseNavHorizontalCollapseProps) {
 							<div ref={ref}>
 								<Root
 									component={component}
-									className={clsx(
-										'fuse-list-item',
-										opened && 'open',
-										isUrlInChildren(item, pathname) && 'active'
-									)}
+									className={clsx('fuse-list-item', opened && 'open', isUrlInChildren(item, pathname) && 'active')}
 									onMouseEnter={() => handleToggle(true)}
 									onMouseLeave={() => handleToggle(false)}
 									aria-owns={opened ? 'menu-fuse-list-grow' : null}
@@ -124,9 +120,7 @@ function FuseNavHorizontalCollapse(props: FuseNavHorizontalCollapseProps) {
 											size={12}
 											className="arrow-icon"
 										>
-											{theme.direction === 'ltr'
-												? 'heroicons-outline:chevron-right'
-												: 'heroicons-outline:chevron-left'}
+											{theme.direction === 'ltr' ? 'heroicons-outline:chevron-right' : 'heroicons-outline:chevron-left'}
 										</FuseSvgIcon>
 									</IconButton>
 								</Root>
@@ -158,13 +152,7 @@ function FuseNavHorizontalCollapse(props: FuseNavHorizontalCollapseProps) {
 													onMouseLeave={() => handleToggle(false)}
 												>
 													{item.children && (
-														<ul
-															className={clsx(
-																'popper-navigation-list',
-																dense && 'dense',
-																'px-0'
-															)}
-														>
+														<ul className={clsx('popper-navigation-list', dense && 'dense', 'px-0')}>
 															{item.children.map((_item) => (
 																<FuseNavItem
 																	key={_item.id}

@@ -266,10 +266,7 @@ class FuseUtils {
 	 * It takes in an array of route configurations as a parameter and returns an array of routes.
 	 *
 	 */
-	static generateRoutesFromConfigs(
-		configs: FuseRouteConfigsType,
-		defaultAuth: FuseSettingsConfigType['defaultAuth']
-	) {
+	static generateRoutesFromConfigs(configs: FuseRouteConfigsType, defaultAuth: FuseSettingsConfigType['defaultAuth']) {
 		let allRoutes: FuseRouteItemType[] = [];
 		configs.forEach((config: FuseRouteConfigType) => {
 			allRoutes = [...allRoutes, ...this.setRoutes(config, defaultAuth)];

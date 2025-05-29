@@ -357,8 +357,7 @@ function FuseSearch(props: FuseSearchProps) {
 	function handleClickAway(event: MouseEvent | TouchEvent) {
 		if (
 			state.opened &&
-			(!suggestionsNode.current ||
-				!(event.target instanceof Node && suggestionsNode.current.contains(event.target)))
+			(!suggestionsNode.current || !(event.target instanceof Node && suggestionsNode.current.contains(event.target)))
 		) {
 			hideSearch();
 		}
@@ -419,9 +418,7 @@ function FuseSearch(props: FuseSearchProps) {
 											className="overflow-hidden rounded-lg shadow-lg"
 										>
 											{options.children}
-											{state.noSuggestions && (
-												<Typography className="px-4 py-3">{noResults}</Typography>
-											)}
+											{state.noSuggestions && <Typography className="px-4 py-3">{noResults}</Typography>}
 										</Paper>
 									</div>
 								</Popper>
@@ -501,17 +498,11 @@ function FuseSearch(props: FuseSearchProps) {
 															{...restContainerProps}
 															className="shadow-lg"
 															style={{
-																width: popperNode.current
-																	? popperNode.current.clientWidth
-																	: 'auto'
+																width: popperNode.current ? popperNode.current.clientWidth : 'auto'
 															}}
 														>
 															{options.children}
-															{state.noSuggestions && (
-																<Typography className="px-4 py-3">
-																	{noResults}
-																</Typography>
-															)}
+															{state.noSuggestions && <Typography className="px-4 py-3">{noResults}</Typography>}
 														</Paper>
 													</div>
 												</Popper>

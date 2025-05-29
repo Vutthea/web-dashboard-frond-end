@@ -25,16 +25,12 @@ function SectionPreview(props: SectionPreviewProps) {
 							}
 						: {
 								backgroundColor: (theme) =>
-									lighten(
-										theme.palette.background.default,
-										theme.palette.mode === 'light' ? 0.4 : 0.02
-									)
+									lighten(theme.palette.background.default, theme.palette.mode === 'light' ? 0.4 : 0.02)
 							},
 					section === 'navbar'
 						? {
 								'& > div': {
-									backgroundColor: (theme) =>
-										`rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
+									backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
 								}
 							}
 						: {
@@ -56,21 +52,16 @@ function SectionPreview(props: SectionPreviewProps) {
 					sx={[
 						section === 'toolbar'
 							? {
-									backgroundColor: (theme) =>
-										`rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
+									backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
 								}
 							: {
 									backgroundColor: (theme) =>
-										lighten(
-											theme.palette.background.default,
-											theme.palette.mode === 'light' ? 0.4 : 0.02
-										)
+										lighten(theme.palette.background.default, theme.palette.mode === 'light' ? 0.4 : 0.02)
 								},
 						section === 'toolbar'
 							? {
 									'& > div': {
-										backgroundColor: (theme) =>
-											`rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
+										backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
 									}
 								}
 							: {
@@ -89,15 +80,11 @@ function SectionPreview(props: SectionPreviewProps) {
 					sx={[
 						section === 'main'
 							? {
-									backgroundColor: (theme) =>
-										`rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
+									backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
 								}
 							: {
 									backgroundColor: (theme) =>
-										lighten(
-											theme.palette.background.default,
-											theme.palette.mode === 'light' ? 0.4 : 0.02
-										)
+										lighten(theme.palette.background.default, theme.palette.mode === 'light' ? 0.4 : 0.02)
 								}
 					]}
 					className={clsx('flex flex-auto border-y')}
@@ -106,15 +93,11 @@ function SectionPreview(props: SectionPreviewProps) {
 					sx={[
 						section === 'footer'
 							? {
-									backgroundColor: (theme) =>
-										`rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
+									backgroundColor: (theme) => `rgba(${theme.vars.palette.secondary.mainChannel} / 0.3)`
 								}
 							: {
 									backgroundColor: (theme) =>
-										lighten(
-											theme.palette.background.default,
-											theme.palette.mode === 'light' ? 0.4 : 0.02
-										)
+										lighten(theme.palette.background.default, theme.palette.mode === 'light' ? 0.4 : 0.02)
 								},
 						section === 'footer'
 							? {

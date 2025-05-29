@@ -38,9 +38,7 @@ function ToolbarLayout3(props: ToolbarLayout3Props) {
 			>
 				<Toolbar className="container min-h-12 p-0 md:min-h-16 lg:px-6">
 					<div className={clsx('flex shrink px-2 md:px-0 space-x-2')}>
-						{config.navbar.display && isMobile && (
-							<NavbarToggleButton className="mx-0 h-9 w-9 p-0 sm:mx-2" />
-						)}
+						{config.navbar.display && isMobile && <NavbarToggleButton className="mx-0 h-9 w-9 p-0 sm:mx-2" />}
 
 						{!isMobile && <Logo />}
 					</div>

@@ -55,9 +55,7 @@ function SignInPage() {
 						alt="logo"
 					/>
 
-					<Typography className="mt-8 text-4xl font-extrabold leading-[1.25] tracking-tight">
-						Sign in
-					</Typography>
+					<Typography className="mt-8 text-4xl font-extrabold leading-[1.25] tracking-tight">Sign in</Typography>
 					<div className="mt-0.5 flex items-baseline font-medium">
 						<Typography>Don't have an account?</Typography>
 						<Link
@@ -75,8 +73,7 @@ function SignInPage() {
 							color: 'primary.dark'
 						}}
 					>
-						You are browsing <b>Fuse React Demo</b>. Click on the "Sign in" button to access the Demo and
-						Documentation.
+						You are browsing <b>Fuse React Demo</b>. Click on the "Sign in" button to access the Demo and Documentation.
 					</Box>
 
 					<Tabs
@@ -190,8 +187,8 @@ function SignInPage() {
 						<div>our community</div>
 					</div>
 					<div className="mt-6 text-lg leading-6 tracking-tight text-gray-400">
-						Fuse helps developers to build organized and well coded dashboards full of beautiful and rich
-						modules. Join us and start building your application today.
+						Fuse helps developers to build organized and well coded dashboards full of beautiful and rich modules. Join
+						us and start building your application today.
 					</div>
 					<div className="mt-8 flex items-center">
 						<AvatarGroup

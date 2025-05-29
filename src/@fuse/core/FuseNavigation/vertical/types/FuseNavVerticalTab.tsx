@@ -133,9 +133,7 @@ function FuseNavVerticalTab(props: FuseNavVerticalTabProps) {
 										{item.icon}
 									</FuseSvgIcon>
 								) : (
-									item.title && (
-										<Typography className="text-2xl font-bold">{item.title[0]}</Typography>
-									)
+									item.title && <Typography className="text-2xl font-bold">{item.title[0]}</Typography>
 								)}
 								{item.badge && (
 									<FuseNavBadge
@@ -149,8 +147,7 @@ function FuseNavVerticalTab(props: FuseNavVerticalTabProps) {
 								className="fuse-list-item-text w-full grow-0 px-2"
 								primary={item.title}
 								classes={{
-									primary:
-										'text-md font-medium fuse-list-item-text-primary truncate text-center truncate'
+									primary: 'text-md font-medium fuse-list-item-text-primary truncate text-center truncate'
 								}}
 							/>
 						</>

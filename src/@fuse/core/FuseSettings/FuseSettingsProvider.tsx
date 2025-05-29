@@ -60,9 +60,7 @@ class FuseSettingsProvider extends Component<FuseSettingsProviderProps, FuseSett
 
 		const userSettingsChanged = !_.isEqual(user?.settings, prevState.userSettings);
 
-		const defaults = userSettingsChanged
-			? generateSettings(prevState.defaults, user?.settings)
-			: prevState.defaults;
+		const defaults = userSettingsChanged ? generateSettings(prevState.defaults, user?.settings) : prevState.defaults;
 
 		const matchedSettings = getFuseRouteParamUtil(location.pathname, 'settings', true);
 
