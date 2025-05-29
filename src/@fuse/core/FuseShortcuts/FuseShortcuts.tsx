@@ -60,9 +60,7 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 		setSearchText(newSearchText);
 
 		if (newSearchText.length !== 0 && navigation) {
-			setSearchResults(
-				navigation.filter((item) => item?.title?.toLowerCase()?.includes(newSearchText?.toLowerCase()))
-			);
+			setSearchResults(navigation.filter((item) => item?.title?.toLowerCase()?.includes(newSearchText?.toLowerCase())));
 			return;
 		}
 
@@ -106,9 +104,7 @@ function FuseShortcuts(props: FuseShortcutsProps) {
 												{_item.icon ? (
 													<FuseSvgIcon size={20}>{_item.icon}</FuseSvgIcon>
 												) : (
-													<span className="text-2xl font-semibold uppercase">
-														{_item.title[0]}
-													</span>
+													<span className="text-2xl font-semibold uppercase">{_item.title[0]}</span>
 												)}
 											</IconButton>
 										</Tooltip>

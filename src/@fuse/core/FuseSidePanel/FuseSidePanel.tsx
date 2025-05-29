@@ -78,13 +78,10 @@ const Root = styled('div')(({ theme }) => ({
 			'& .FuseSidePanel-button': {
 				backgroundColor: theme.vars.palette.background.paper,
 				borderRadius: 38,
-				transition: theme.transitions.create(
-					['background-color', 'border-radius', 'width', 'min-width', 'padding'],
-					{
-						easing: theme.transitions.easing.easeInOut,
-						duration: theme.transitions.duration.shorter
-					}
-				),
+				transition: theme.transitions.create(['background-color', 'border-radius', 'width', 'min-width', 'padding'], {
+					easing: theme.transitions.easing.easeInOut,
+					duration: theme.transitions.duration.shorter
+				}),
 				width: 24,
 				'&:hover': {
 					width: 52,
@@ -194,13 +191,7 @@ function FuseSidePanel(props: FuseSidePanelProps) {
 		<Root>
 			{!isMobile && (
 				<Paper
-					className={clsx(
-						'FuseSidePanel-paper',
-						className,
-						panelOpened ? 'opened' : 'closed',
-						position,
-						'shadow-lg'
-					)}
+					className={clsx('FuseSidePanel-paper', className, panelOpened ? 'opened' : 'closed', position, 'shadow-lg')}
 					square
 				>
 					<FuseScrollbars className={clsx('content', 'FuseSidePanel-content')}>{children}</FuseScrollbars>
@@ -216,9 +207,7 @@ function FuseSidePanel(props: FuseSidePanelProps) {
 								disableRipple
 								size="large"
 							>
-								<FuseSvgIcon className="FuseSidePanel-buttonIcon">
-									heroicons-outline:chevron-left
-								</FuseSvgIcon>
+								<FuseSvgIcon className="FuseSidePanel-buttonIcon">heroicons-outline:chevron-left</FuseSvgIcon>
 							</IconButton>
 						</Tooltip>
 					</div>
@@ -249,9 +238,7 @@ function FuseSidePanel(props: FuseSidePanelProps) {
 							onClick={toggleMobileDrawer}
 							disableRipple
 						>
-							<FuseSvgIcon className="FuseSidePanel-buttonIcon">
-								heroicons-outline:chevron-right
-							</FuseSvgIcon>
+							<FuseSvgIcon className="FuseSidePanel-buttonIcon">heroicons-outline:chevron-right</FuseSvgIcon>
 						</Fab>
 					</Tooltip>
 				</>

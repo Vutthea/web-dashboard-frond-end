@@ -66,9 +66,7 @@ function Layout2(props: Layout2Props) {
 					className="relative flex min-h-full min-w-0 flex-auto flex-col"
 				>
 					{config.navbar.display && (
-						<NavbarWrapperLayout2
-							className={clsx(config.navbar.style === 'fixed' && 'sticky top-0 z-50')}
-						/>
+						<NavbarWrapperLayout2 className={clsx(config.navbar.style === 'fixed' && 'sticky top-0 z-50')} />
 					)}
 
 					{config.toolbar.display && (

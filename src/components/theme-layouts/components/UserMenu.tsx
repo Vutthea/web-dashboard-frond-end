@@ -41,10 +41,7 @@ function UserMenu(props: UserMenuProps) {
 	return (
 		<>
 			<Button
-				className={clsx(
-					'user-menu flex justify-start shrink-0 min-h-14 h-14 rounded-lg p-2 space-x-3',
-					className
-				)}
+				className={clsx('user-menu flex justify-start shrink-0 min-h-14 h-14 rounded-lg p-2 space-x-3', className)}
 				sx={(theme) => ({
 					borderColor: theme.vars.palette.divider,
 					'&:hover, &:focus': {

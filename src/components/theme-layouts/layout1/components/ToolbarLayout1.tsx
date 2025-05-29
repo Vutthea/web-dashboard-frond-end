@@ -58,8 +58,7 @@ function ToolbarLayout1(props: ToolbarLayout1Props) {
 							<>
 								{!isMobile && (
 									<>
-										{(config.navbar.style === 'style-3' ||
-											config.navbar.style === 'style-3-dense') && (
+										{(config.navbar.style === 'style-3' || config.navbar.style === 'style-3-dense') && (
 											<NavbarToggleButton className="h-10 w-10 p-0" />
 										)}
 

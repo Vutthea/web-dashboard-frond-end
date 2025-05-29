@@ -27,9 +27,9 @@ function App() {
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				console.log('Fetching API data...');
+				// console.log('Fetching API data...');
 				const data = await testApi();
-				console.log('API Response:', data);
+				// console.log('API Response:', data);
 			} catch (err) {
 				console.error('API Error:', err);
 			}

@@ -26,8 +26,7 @@ function SchemePreview(props: SchemePreviewProps) {
 	const secondaryColor: string = theme.palette.secondary[500]
 		? theme.palette.secondary[500]
 		: theme.palette.secondary.main;
-	const secondaryColorContrast =
-		theme.palette.secondary.contrastText || _theme.palette.getContrastText(secondaryColor);
+	const secondaryColorContrast = theme.palette.secondary.contrastText || _theme.palette.getContrastText(secondaryColor);
 	const backgroundColor = theme.palette.background.default;
 	const backgroundColorContrast = _theme.palette.getContrastText(theme.palette.background.default);
 	const paperColor = theme.palette.background.paper;

@@ -180,9 +180,7 @@ class FuseNavigationHelper {
 
 		return navigation?.flatMap((item, index) => {
 			const order = parentOrder ? `${parentOrder}.${index + 1}` : `${index + 1}`;
-			let flattened: FuseFlatNavItemType[] = [
-				{ ...item, order, children: item.children?.map((child) => child.id) }
-			];
+			let flattened: FuseFlatNavItemType[] = [{ ...item, order, children: item.children?.map((child) => child.id) }];
 
 			if (item.children) {
 				flattened = flattened.concat(this.flattenNavigation(item.children, order));

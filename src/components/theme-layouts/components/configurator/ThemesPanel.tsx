@@ -120,8 +120,8 @@ function ThemesPanel(props: ThemesPanelProps) {
 					className="mb-6 text-justify text-md italic"
 					color="text.secondary"
 				>
-					* Selected option will be applied to all layout elements (navbar, toolbar, etc.). You can also
-					create your own theme options and color schemes.
+					* Selected option will be applied to all layout elements (navbar, toolbar, etc.). You can also create your own
+					theme options and color schemes.
 				</Typography>
 
 				<FuseThemeSelector
