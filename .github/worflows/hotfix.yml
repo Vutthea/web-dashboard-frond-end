@@ -1,0 +1,95 @@
+name: Deploy Hotfix
+
+on:
+  push:
+    branches: [hotfix/*]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Lint
+        run: npm run lint
+      
+      - name: Build for Staging
+        if: github.event.inputs.environment == 'staging' || github.event.inputs.environment == null
+        run: |
+          cp .env.staging .env
+          npm run build
+      
+      - name: Build for Production
+        if: github.event.inputs.environment == 'production'
+        run: |
+          cp .env.production .env
+          npm run build
+      
+      - name: Deploy to Staging
+        if: github.event.inputs.environment == 'staging' || github.event.inputs.environment == null
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.DROPLET_IP }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          source: "dist/"
+          target: "/var/www/frontend-staging"
+          strip_components: 0
+      
+      - name: Deploy to Production
+        if: github.event.inputs.environment == 'production'
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.PROD_DROPLET_IP }}
+          username: ${{ secrets.PROD_DROPLET_USER }}
+          key: ${{ secrets.PROD_DROPLET_SSH_KEY }}
+          source: "dist/"
+          target: "/var/www/frontend-production"
+          strip_components: 0
+      
+      - name: Restart Nginx (Staging)
+        if: github.event.inputs.environment == 'staging' || github.event.inputs.environment == null
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.DROPLET_IP }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          script: |
+            sudo systemctl restart nginx
+      
+      - name: Restart Nginx (Production)
+        if: github.event.inputs.environment == 'production'
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.PROD_DROPLET_IP }}
+          username: ${{ secrets.PROD_DROPLET_USER }}
+          key: ${{ secrets.PROD_DROPLET_SSH_KEY }}
+          script: |
+            sudo systemctl restart nginx
+      
+      - name: Create Hotfix Tag
+        if: github.event.inputs.environment == 'production'
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          HOTFIX_TAG="v${VERSION}-hotfix-$(date +%Y%m%d%H%M)"
+          git tag -a $HOTFIX_TAG -m "Hotfix $HOTFIX_TAG"
+          git push origin $HOTFIX_TAG

@@ -1,0 +1,58 @@
+name: Deploy Frontend to Production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Lint
+        run: npm run lint
+      
+      - name: Build
+        run: |
+          cp .env.production .env
+          npm run build
+      
+      - name: Deploy to Production Server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.PROD_DROPLET_IP }}
+          username: ${{ secrets.PROD_DROPLET_USER }}
+          key: ${{ secrets.PROD_DROPLET_SSH_KEY }}
+          source: "dist/"
+          target: "/var/www/frontend-production"
+          strip_components: 0
+      
+      - name: Restart Nginx
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.PROD_DROPLET_IP }}
+          username: ${{ secrets.PROD_DROPLET_USER }}
+          key: ${{ secrets.PROD_DROPLET_SSH_KEY }}
+          script: |
+            sudo systemctl restart nginx
+      
+      - name: Create Release Tag
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          git tag -a v$VERSION -m "Release v$VERSION"
+          git push origin v$VERSION
+      
+      - name: Notify Deployment
+        run: |
+          echo "Production deployment v$(node -p "require('./package.json').version") completed at $(date)"
