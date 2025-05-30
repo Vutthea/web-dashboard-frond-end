@@ -10,6 +10,9 @@
 # production
 /build
 
+# TypeScript incremental compilation cache
+tsconfig.tsbuildinfo
+
 # misc
 .DS_Store
 .env.local
