@@ -24,7 +24,15 @@ if (!container) {
 	throw new Error('Failed to find the root element');
 }
 
-mockSetup().then(() => {
+const initApp = async () => {
+	// Only start MSW if explicitly enabled via environment variable
+	if (import.meta.env.VITE_ENABLE_MSW === 'true') {
+		await mockSetup();
+		// console.info('MSW mock server started');
+	} else {
+		// console.info('MSW mock server disabled, using real API');
+	}
+
 	/**
 	 * The root component of the application.
 	 */
@@ -40,4 +48,6 @@ mockSetup().then(() => {
 	const router = createBrowserRouter(routes);
 
 	root.render(<RouterProvider router={router} />);
-});
+};
+
+initApp();

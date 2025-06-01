@@ -11,6 +11,7 @@ export type User = FuseAuthUser & {
 	displayName: string;
 	photoURL?: string;
 	email?: string;
+	username?: string;
 	shortcuts?: string[];
 	settings?: PartialDeep<FuseSettingsConfigType>;
 	loginRedirectUrl?: string; // The URL to redirect to after login.

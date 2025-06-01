@@ -1,13 +1,11 @@
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect } from 'react';
 import { z } from 'zod';
 import _ from 'lodash';
 import TextField from '@mui/material/TextField';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import Link from '@fuse/core/Link';
 import Button from '@mui/material/Button';
 import useJwtAuth from '../useJwtAuth';
 import { FetchApiError } from '@/utils/apiFetch';
@@ -16,7 +14,7 @@ import { FetchApiError } from '@/utils/apiFetch';
  * Form Validation Schema
  */
 const schema = z.object({
-	email: z.string().email('You must enter a valid email').nonempty('You must enter an email'),
+	username: z.string().nonempty('You must enter an username'),
 	password: z
 		.string()
 		.min(4, 'Password is too short - must be at least 4 chars.')
@@ -27,15 +25,19 @@ const schema = z.object({
 type FormType = z.infer<typeof schema>;
 
 const defaultValues: FormType = {
-	email: '',
+	username: '',
 	password: '',
 	remember: true
 };
 
-function JwtSignInForm() {
+type JwtSignInFormProps = {
+	onError?: (message: string) => void;
+};
+
+function JwtSignInForm({ onError }: JwtSignInFormProps) {
 	const { signIn } = useJwtAuth();
 
-	const { control, formState, handleSubmit, setValue, setError } = useForm<FormType>({
+	const { control, formState, handleSubmit, setError } = useForm<FormType>({
 		mode: 'onChange',
 		defaultValues,
 		resolver: zodResolver(schema)
@@ -43,20 +45,19 @@ function JwtSignInForm() {
 
 	const { isValid, dirtyFields, errors } = formState;
 
-	useEffect(() => {
-		setValue('email', 'admin@fusetheme.com', { shouldDirty: true, shouldValidate: true });
-		setValue('password', '5;4+0IOx:\\Dy', { shouldDirty: true, shouldValidate: true });
-	}, [setValue]);
-
 	function onSubmit(formData: FormType) {
-		const { email, password } = formData;
+		const { username, password } = formData;
 
 		signIn({
-			email,
+			username,
 			password
 		}).catch((error: FetchApiError) => {
+			if (onError) {
+				onError('Invalid credentials. Please try again.');
+			}
+
 			const errorData = error.data as {
-				type: 'email' | 'password' | 'remember' | `root.${string}` | 'root';
+				type: 'username' | 'password' | 'remember' | `root.${string}` | 'root';
 				message: string;
 			}[];
 
@@ -77,17 +78,16 @@ function JwtSignInForm() {
 			onSubmit={handleSubmit(onSubmit)}
 		>
 			<Controller
-				name="email"
+				name="username"
 				control={control}
 				render={({ field }) => (
 					<TextField
 						{...field}
 						className="mb-6"
-						label="Email"
+						label="username"
 						autoFocus
-						type="email"
-						error={!!errors.email}
-						helperText={errors?.email?.message}
+						error={!!errors.username}
+						helperText={errors?.username?.message}
 						variant="outlined"
 						required
 						fullWidth
@@ -131,19 +131,12 @@ function JwtSignInForm() {
 						</FormControl>
 					)}
 				/>
-
-				<Link
-					className="text-md font-medium"
-					to="/#"
-				>
-					Forgot password?
-				</Link>
 			</div>
 
 			<Button
 				variant="contained"
 				color="secondary"
-				className=" mt-4 w-full"
+				className="mt-4 w-full"
 				aria-label="Sign in"
 				disabled={_.isEmpty(dirtyFields) || !isValid}
 				type="submit"

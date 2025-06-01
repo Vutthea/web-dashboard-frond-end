@@ -7,14 +7,14 @@ import apiFetch from '@/utils/apiFetch';
  * Refreshes the access token
  */
 export async function authRefreshToken(): Promise<Response> {
-	return apiFetch('/api/mock/auth/refresh', { method: 'POST' });
+	return apiFetch('/api/auth/refresh', { method: 'POST' });
 }
 
 /**
  * Sign in with token
  */
 export async function authSignInWithToken(accessToken: string): Promise<Response> {
-	return apiFetch('/api/mock/auth/sign-in-with-token', {
+	return apiFetch('/api/auth/sign-in-with-token', {
 		headers: { Authorization: `Bearer ${accessToken}` }
 	});
 }
@@ -22,8 +22,8 @@ export async function authSignInWithToken(accessToken: string): Promise<Response
 /**
  * Sign in
  */
-export async function authSignIn(credentials: { email: string; password: string }): Promise<Response> {
-	return apiFetch('/api/mock/auth/sign-in', {
+export async function authSignIn(credentials: { username: string; password: string }): Promise<Response> {
+	return apiFetch('/api/auth/sign-in', {
 		method: 'POST',
 		body: JSON.stringify(credentials)
 	});
@@ -32,8 +32,8 @@ export async function authSignIn(credentials: { email: string; password: string 
 /**
  * Sign up
  */
-export async function authSignUp(data: { displayName: string; email: string; password: string }): Promise<Response> {
-	return apiFetch('/api/mock/auth/sign-up', {
+export async function authSignUp(data: { displayName: string; username: string; password: string }): Promise<Response> {
+	return apiFetch('/api/auth/sign-up', {
 		method: 'POST',
 		body: JSON.stringify(data)
 	});
@@ -43,21 +43,21 @@ export async function authSignUp(data: { displayName: string; email: string; pas
  * Get user by id
  */
 export async function authGetDbUser(userId: string): Promise<Response> {
-	return apiFetch(`/api/mock/auth/user/${userId}`);
+	return apiFetch(`/api/auth/user/${userId}`);
 }
 
 /**
- * Get user by email
+ * Get user by username
  */
-export async function authGetDbUserByEmail(email: string): Promise<Response> {
-	return apiFetch(`/api/mock/auth/user-by-email/${email}`);
+export async function authGetDbUserByEmail(username: string): Promise<Response> {
+	return apiFetch(`/api/auth/user-by-username/${username}`);
 }
 
 /**
  * Update user
  */
 export function authUpdateDbUser(user: PartialDeep<User>) {
-	return apiFetch(`/api/mock/auth/user/${user.id}`, {
+	return apiFetch(`/api/auth/user/${user.id}`, {
 		method: 'PUT',
 		body: JSON.stringify(UserModel(user))
 	});
@@ -67,7 +67,7 @@ export function authUpdateDbUser(user: PartialDeep<User>) {
  * Create user
  */
 export async function authCreateDbUser(user: PartialDeep<User>) {
-	return apiFetch('/api/mock/users', {
+	return apiFetch('/api/auth/users', {
 		method: 'POST',
 		body: JSON.stringify(UserModel(user))
 	});

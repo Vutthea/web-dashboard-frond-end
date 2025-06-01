@@ -2,6 +2,9 @@ import DemoContent from '@fuse/core/DemoContent';
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import { useTranslation } from 'react-i18next';
 import { styled } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import Paper from '@mui/material/Paper';
+import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-header': {
@@ -27,7 +30,22 @@ function Example() {
 			}
 			content={
 				<div className="p-6">
-					<h4>Content</h4>
+					<Paper className="p-6 mb-6 flex items-center">
+						<FuseSvgIcon
+							className="text-48 mr-4"
+							color="action"
+						>
+							heroicons-outline:shield-check
+						</FuseSvgIcon>
+						<div>
+							<Typography className="text-2xl font-semibold">Superadmin Access Only</Typography>
+							<Typography className="text-md mt-2">
+								This page is only accessible to users with superadmin privileges.
+							</Typography>
+						</div>
+					</Paper>
+
+					<h4>Example Content</h4>
 					<br />
 					<DemoContent />
 				</div>

@@ -2,17 +2,10 @@ import FuseScrollbars from '@fuse/core/FuseScrollbars';
 import IconButton from '@mui/material/IconButton';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Typography from '@mui/material/Typography';
-import FuseSettings, { FuseSettingsConfigType } from '@fuse/core/FuseSettings/FuseSettings';
-import FuseSettingsViewerDialog from 'src/components/theme-layouts/components/FuseSettingsViewerDialog';
 import { styled, useTheme } from '@mui/material/styles';
 import Dialog from '@mui/material/Dialog';
 import Slide from '@mui/material/Slide';
 import { SwipeableHandlers } from 'react-swipeable';
-import useUser from '@auth/useUser';
-import useFuseSettings from '@fuse/core/FuseSettings/hooks/useFuseSettings';
-
-import { showMessage } from '@fuse/core/FuseMessage/fuseMessageSlice';
-import { useAppDispatch } from '@/store/hooks';
 
 const StyledDialog = styled(Dialog)(({ theme }) => ({
 	'& .MuiDialog-paper': {
@@ -64,22 +57,6 @@ type SettingsPanelProps = {
 
 function SettingsPanel(props: SettingsPanelProps) {
 	const { settingsHandlers, onClose, open } = props;
-	const { isGuest, updateUserSettings } = useUser();
-	const dispatch = useAppDispatch();
-
-	const { data: settings, setSettings } = useFuseSettings();
-
-	const handleSettingsChange = async (newSettings: Partial<FuseSettingsConfigType>) => {
-		const _newSettings = setSettings(newSettings);
-
-		if (!isGuest) {
-			const updatedUserData = await updateUserSettings(_newSettings);
-
-			if (updatedUserData) {
-				dispatch(showMessage({ message: 'User settings saved.' }));
-			}
-		}
-	};
 
 	return (
 		<StyledDialog
@@ -114,15 +91,6 @@ function SettingsPanel(props: SettingsPanelProps) {
 				>
 					Theme Settings
 				</Typography>
-
-				<FuseSettings
-					value={settings}
-					onChange={handleSettingsChange}
-				/>
-
-				<div className="py-8">
-					<FuseSettingsViewerDialog />
-				</div>
 			</FuseScrollbars>
 		</StyledDialog>
 	);

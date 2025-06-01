@@ -37,6 +37,7 @@ const settingsConfig: FuseSettingsConfigType = {
 	direction: i18n.dir(i18n.options.lng) || 'ltr', // rtl, ltr
 	/**
 	 * The theme object defines the color theme for the application.
+	 * Theme settings are fixed to default and not changeable by user.
 	 */
 	theme: {
 		main: themesConfig.default,
@@ -51,7 +52,7 @@ const settingsConfig: FuseSettingsConfigType = {
 	 * To make the whole app accessible without authorization by default set defaultAuth: null
 	 * The individual route configs which have auth option won't be overridden.
 	 */
-	defaultAuth: ['admin'],
+	defaultAuth: ['superAdmin', 'accountant', 'saleManager', 'salePerson', 'boostManager', 'boostPerson'],
 
 	/**
 	 * The loginRedirectUrl property defines the default redirect URL for the logged-in user.

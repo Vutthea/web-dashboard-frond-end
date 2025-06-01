@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useImperativeHandle } from 'react';
 import { FuseAuthProviderComponentProps, FuseAuthProviderState } from '@fuse/core/FuseAuthProvider/types/FuseAuthTypes';
 import useLocalStorage from '@fuse/hooks/useLocalStorage';
-import { authRefreshToken, authSignIn, authSignInWithToken, authSignUp, authUpdateDbUser } from '@auth/authApi';
+import { authRefreshToken, authSignIn, authSignInWithToken, authUpdateDbUser } from '@auth/authApi';
 import { User } from '../../user';
 import { removeGlobalHeaders, setGlobalHeaders } from '@/utils/apiFetch';
 import { isTokenValid } from './utils/jwtUtils';
@@ -9,13 +9,13 @@ import JwtAuthContext from '@auth/services/jwt/JwtAuthContext';
 import { JwtAuthContextType } from '@auth/services/jwt/JwtAuthContext';
 
 export type JwtSignInPayload = {
-	email: string;
+	username: string;
 	password: string;
 };
 
 export type JwtSignUpPayload = {
 	displayName: string;
-	email: string;
+	username: string;
 	password: string;
 };
 
@@ -103,45 +103,42 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 	 */
 	const signIn: JwtAuthContextType['signIn'] = useCallback(
 		async (credentials) => {
-			const response = await authSignIn(credentials);
+			try {
+				const response = await authSignIn(credentials);
 
-			const session = (await response.json()) as { user: User; access_token: string };
+				if (!response.ok) {
+					throw new Error(`HTTP error! status: ${response.status}`);
+				}
 
-			if (session) {
-				setAuthState({
-					authStatus: 'authenticated',
-					isAuthenticated: true,
-					user: session.user
-				});
-				setTokenStorageValue(session.access_token);
-				setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
+				const responseData = await response.json();
+
+				// Handle the nested structure from the API
+				if (responseData.data) {
+					const { access_token, user } = responseData.data;
+
+					// Create a proper user object with the right structure
+					const userData: User = {
+						id: user.id.toString(),
+						role: user.roles, // Use the roles array directly
+						displayName: user.name,
+						email: user.username
+					};
+
+					setAuthState({
+						authStatus: 'authenticated',
+						isAuthenticated: true,
+						user: userData
+					});
+
+					setTokenStorageValue(access_token);
+					setGlobalHeaders({ Authorization: `Bearer ${access_token}` });
+				}
+
+				return response;
+			} catch (error) {
+				console.error('Sign in error:', error);
+				throw error;
 			}
-
-			return response;
-		},
-		[setTokenStorageValue]
-	);
-
-	/**
-	 * Sign up
-	 */
-	const signUp: JwtAuthContextType['signUp'] = useCallback(
-		async (data) => {
-			const response = await authSignUp(data);
-
-			const session = (await response.json()) as { user: User; access_token: string };
-
-			if (session) {
-				setAuthState({
-					authStatus: 'authenticated',
-					isAuthenticated: true,
-					user: session.user
-				});
-				setTokenStorageValue(session.access_token);
-				setGlobalHeaders({ Authorization: `Bearer ${session.access_token}` });
-			}
-
-			return response;
 		},
 		[setTokenStorageValue]
 	);
@@ -190,12 +187,11 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 			({
 				...authState,
 				signIn,
-				signUp,
 				signOut,
 				updateUser,
 				refreshToken
 			}) as JwtAuthContextType,
-		[authState, signIn, signUp, signOut, updateUser, refreshToken]
+		[authState, signIn, signOut, updateUser, refreshToken]
 	);
 
 	/**
