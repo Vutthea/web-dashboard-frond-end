@@ -117,7 +117,7 @@
     "vite-tsconfig-paths": "5.1.4"
   },
   "scripts": {
-    "start": "npm run dev",
+    "start": "vite start",
     "dev": "vite",
     "build": "NODE_OPTIONS=--max-old-space-size=4096 tsc && vite build",
     "lint": "eslint ./src --config ./eslint.config.mjs",

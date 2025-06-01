@@ -4,6 +4,7 @@ React Vite-based admin panel for managing customers, payments, and services.
 
 ## Features
 
+- Rule based access control
 - Customer management (create/edit/view)
 - Payment tracking and invoicing
 - Service catalog management
@@ -30,7 +31,7 @@ React Vite-based admin panel for managing customers, payments, and services.
 2. Configure environment:
 
   ```bash
-  cp .env.example .env
+  cp .env.example .env.development
   ```
 
 3. Run dev server:
