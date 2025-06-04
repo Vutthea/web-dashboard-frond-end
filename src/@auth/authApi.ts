@@ -47,9 +47,16 @@ export async function authGetDbUser(userId: string): Promise<Response> {
 }
 
 /**
+ * Get user by email
+ */
+export async function authGetDbUserByEmail(email: string): Promise<Response> {
+	return apiFetch(`/api/mock/auth/user-by-email/${email}`);
+}
+
+/**
  * Get user by username
  */
-export async function authGetDbUserByEmail(username: string): Promise<Response> {
+export async function authGetDbUserByUsername(username: string): Promise<Response> {
 	return apiFetch(`/api/auth/user-by-username/${username}`);
 }
 

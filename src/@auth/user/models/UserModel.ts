@@ -12,6 +12,7 @@ function UserModel(data?: PartialDeep<User>): User {
 		id: null,
 		role: null, // guest
 		displayName: null,
+		username: null,
 		photoURL: '',
 		email: '',
 		shortcuts: [],

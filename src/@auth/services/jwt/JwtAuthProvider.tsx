@@ -119,7 +119,7 @@ function JwtAuthProvider(props: FuseAuthProviderComponentProps) {
 					// Create a proper user object with the right structure
 					const userData: User = {
 						id: user.id.toString(),
-						role: user.roles, // Use the roles array directly
+						role: user.role, // Use the roles array directly
 						displayName: user.name,
 						email: user.username
 					};
