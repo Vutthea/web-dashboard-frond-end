@@ -19,7 +19,7 @@ const Example = lazy(() => import('./Example'));
 const ExampleRoute: FuseRouteItemType = {
 	path: 'example',
 	element: <Example />,
-	auth: authRoles.superAdmin // Restrict access to superadmin only
+	auth: authRoles.example // Restrict access to superadmin only
 };
 
 export default ExampleRoute;
