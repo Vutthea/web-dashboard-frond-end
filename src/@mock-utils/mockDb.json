@@ -2,11 +2,12 @@
   "users": [
     {
       "id": "0",
-      "password": "5;4+0IOx:\\Dy",
+      "password": "StrongPassword123!",
       "role": "superAdmin",
       "displayName": "Abbott Keitch",
       "photoURL": "/assets/images/avatars/brian-hughes.jpg",
       "email": "admin@fusetheme.com",
+      "username": "superadmin",
       "settings": {
         "layout": {},
         "theme": {}
