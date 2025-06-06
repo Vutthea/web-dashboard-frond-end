@@ -34,6 +34,11 @@ const routes: FuseRoutesType = [
 			},
 			...mainRoutes,
 			{
+				path: 'Customer',
+				element: <Navigate to="/Customer" />
+			},
+			...mainRoutes,
+			{
 				path: 'loading',
 				element: <FuseLoading />,
 				settings: { layout: layoutConfigOnlyMain }
