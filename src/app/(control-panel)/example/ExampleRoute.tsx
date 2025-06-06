@@ -4,6 +4,7 @@ import { FuseRouteItemType } from '@fuse/utils/FuseUtils';
 import en from './i18n/en';
 import tr from './i18n/tr';
 import ar from './i18n/ar';
+import authRoles from '@auth/authRoles';
 
 i18next.addResourceBundle('en', 'examplePage', en);
 i18next.addResourceBundle('tr', 'examplePage', tr);
@@ -13,10 +14,12 @@ const Example = lazy(() => import('./Example'));
 
 /**
  * The Example page route.
+ * Only accessible by superadmin users.
  */
 const ExampleRoute: FuseRouteItemType = {
 	path: 'example',
-	element: <Example />
+	element: <Example />,
+	auth: authRoles.example // Restrict access to superadmin only
 };
 
 export default ExampleRoute;

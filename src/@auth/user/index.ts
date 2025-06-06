@@ -9,6 +9,7 @@ export type User = FuseAuthUser & {
 	id: string;
 	role: string[] | string | null;
 	displayName: string;
+	username?: string;
 	photoURL?: string;
 	email?: string;
 	shortcuts?: string[];

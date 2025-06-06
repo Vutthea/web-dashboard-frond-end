@@ -1,26 +1,12 @@
 /**
- * The authRoles object defines the authorization roles for the Fuse application.
+ * Role-based access control configuration
  */
 const authRoles = {
-	/**
-	 * The admin role grants access to users with the 'admin' role.
-	 */
-	admin: ['admin'],
-
-	/**
-	 * The staff role grants access to users with the 'admin' or 'staff' role.
-	 */
-	staff: ['admin', 'staff'],
-
-	/**
-	 * The user role grants access to users with the 'admin', 'staff', or 'user' role.
-	 */
-	user: ['admin', 'staff', 'user'],
-
-	/**
-	 * The onlyGuest role grants access to unauthenticated users.
-	 */
+	example: ['accountant', 'superAdmin'],
+	example2: ['saleManager', 'superAdmin'],
 	onlyGuest: []
 };
+
+export type UserRoleType = keyof typeof authRoles;
 
 export default authRoles;

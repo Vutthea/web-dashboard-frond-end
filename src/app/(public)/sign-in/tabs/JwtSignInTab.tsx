@@ -1,61 +1,28 @@
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
+import { useState } from 'react';
 import JwtSignInForm from '@auth/services/jwt/components/JwtSignInForm';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Alert from '@mui/material/Alert';
 
-function jwtSignInTab() {
+/**
+ * JWT Sign In Tab for superadmin authentication
+ */
+function JwtSignInTab() {
+	const [error, setError] = useState<string | null>(null);
+
 	return (
 		<div className="w-full">
-			<JwtSignInForm />
+			{error && (
+				<Box className="mb-4 mt-4">
+					<Alert severity="error">{error}</Alert>
+				</Box>
+			)}
 
-			<div className="mt-8 flex items-center">
-				<div className="mt-px flex-auto border-t" />
-				<Typography
-					className="mx-2"
-					color="text.secondary"
-				>
-					Or continue with
-				</Typography>
-				<div className="mt-px flex-auto border-t" />
-			</div>
+			<Typography className="mt-8 font-medium">Sign in with your credentials</Typography>
 
-			<div className="mt-8 flex items-center space-x-4">
-				<Button
-					variant="outlined"
-					className="flex-auto"
-				>
-					<FuseSvgIcon
-						size={20}
-						color="action"
-					>
-						feather:facebook
-					</FuseSvgIcon>
-				</Button>
-				<Button
-					variant="outlined"
-					className="flex-auto"
-				>
-					<FuseSvgIcon
-						size={20}
-						color="action"
-					>
-						feather:twitter
-					</FuseSvgIcon>
-				</Button>
-				<Button
-					variant="outlined"
-					className="flex-auto"
-				>
-					<FuseSvgIcon
-						size={20}
-						color="action"
-					>
-						feather:github
-					</FuseSvgIcon>
-				</Button>
-			</div>
+			<JwtSignInForm onError={(message) => setError(message)} />
 		</div>
 	);
 }
 
-export default jwtSignInTab;
+export default JwtSignInTab;
