@@ -9,9 +9,9 @@ const PaymentList = lazy(() => import('./PaymentList')); // ✅ Lazy load the co
  * Only accessible by superadmin users.
  */
 const PaymentListRoute: FuseRouteItemType = {
-    path: 'PaymentList', // ✅ Use lowercase path for consistency
-    element: <PaymentList />,
-    auth: authRoles.onlyGuest // ✅ Restrict access to superadmin users
+	path: 'PaymentList', // ✅ Use lowercase path for consistency
+	element: <PaymentList />,
+	auth: authRoles.onlyGuest // ✅ Restrict access to superadmin users
 };
 
 export default PaymentListRoute;

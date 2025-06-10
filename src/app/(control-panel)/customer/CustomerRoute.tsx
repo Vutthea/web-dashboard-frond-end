@@ -9,9 +9,9 @@ const Customer = lazy(() => import('./Customer')); // ✅ Lazy load the componen
  * Only accessible by superadmin users.
  */
 const CustomerRoute: FuseRouteItemType = {
-    path: 'customer', // ✅ Use lowercase path for consistency
-    element: <Customer />,
-    auth: authRoles.onlyGuest // ✅ Restrict access to superadmin users
+	path: 'customer', // ✅ Use lowercase path for consistency
+	element: <Customer />,
+	auth: authRoles.onlyGuest // ✅ Restrict access to superadmin users
 };
 
 export default CustomerRoute;
