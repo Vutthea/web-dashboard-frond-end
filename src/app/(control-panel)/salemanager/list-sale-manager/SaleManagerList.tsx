@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteIcon from '@mui/icons-material/Delete';
 
-function SaleList() {
+function SaleManagerList() {
 	const salesData = [
 		{
 			id: 1,
@@ -72,4 +72,4 @@ function SaleList() {
 	);
 }
 
-export default SaleList;
+export default SaleManagerList;

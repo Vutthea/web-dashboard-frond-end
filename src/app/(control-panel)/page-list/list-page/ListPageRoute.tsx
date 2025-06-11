@@ -2,16 +2,16 @@ import { lazy } from 'react';
 import { FuseRouteItemType } from '@fuse/utils/FuseUtils';
 import authRoles from '@auth/authRoles';
 
-const Payment = lazy(() => import('./payment/Payment'));
+const ListPage = lazy(() => import('./ListPage'));
 
 /**
  * The Customer page route.
  * Only accessible by superadmin users.
  */
-const PaymentRoute: FuseRouteItemType = {
-	path: 'Payment', // ✅
-	element: <Payment />,
+const ListPageRoute: FuseRouteItemType = {
+	path: 'ListPage', // ✅
+	element: <ListPage />,
 	auth: authRoles.onlyGuest //
 };
 
-export default PaymentRoute;
+export default ListPageRoute;

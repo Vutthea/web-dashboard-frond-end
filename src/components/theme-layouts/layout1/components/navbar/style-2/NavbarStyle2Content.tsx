@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { memo } from 'react';
 // import Navigation from 'src/components/theme-layouts/components/navigation/Navigation';
 import UserMenu from 'src/components/theme-layouts/components/UserMenu';
-import { Divider } from '@mui/material';
+import { Divider, ListItem } from '@mui/material';
 import NavbarPinToggleButton from 'src/components/theme-layouts/components/navbar/NavbarPinToggleButton';
 import Logo from '../../../../components/Logo';
 import GoToDocBox from '@/components/theme-layouts/components/GoToDocBox';
@@ -19,10 +19,12 @@ import InboxIcon from '@mui/icons-material/MoveToInbox';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import React from 'react';
-import GroupOutlinedIcon from '@mui/icons-material/GroupOutlined';
-import FolderSharedOutlinedIcon from '@mui/icons-material/FolderSharedOutlined';
-import PaymentIcon from '@mui/icons-material/Payment';
-import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
+// import FolderSharedOutlinedIcon from '@mui/icons-material/FolderSharedOutlined';
+// import PaymentIcon from '@mui/icons-material/Payment';
+//Page List
+import ContactPageIcon from '@mui/icons-material/ContactPage';
+// permission
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import { Link } from 'react-router';
 
 const Root = styled('div')(({ theme }) => ({
@@ -68,15 +70,20 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 	// 	setOpen(!open);
 	// 	setUser(!user);
 	// };
-	const [user, setUser] = React.useState(true);
+	// const [user, setUser] = React.useState(true);
+
 	const [sale, setSale] = React.useState(true);
 	const [salePerson, setSalePerson] = React.useState(true);
 	const [boost, setBoost] = React.useState(true);
 	const [boostPerson, setBoostPerson] = React.useState(true);
+	// const [role, setRole] = React.useState(false);
 
-	const handleUserClick = () => {
-		setUser((prev) => !prev); // Toggle user active/inactive
-	};
+	// const handleUserClickRole = () => {
+	// 	setRole((prev) => !prev); // Toggle user active/inactive
+	// };
+	// const handleUserClick = () => {
+	// 	setUser((prev) => !prev); // Toggle user active/inactive
+	// };
 
 	const handleToggleSale = (e) => {
 		e.stopPropagation(); // Prevent triggering parent click (like user)
@@ -121,58 +128,37 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 						</ListSubheader>
 					}
 				>
-					{/* Super Admin Role */}
-					<ListItemButton onClick={handleUserClick}>
-						<ListItemIcon>
-							<FolderSharedOutlinedIcon />
-						</ListItemIcon>
-						<ListItemText primary="SuperAdmin" />
-						{user ? <ExpandLess /> : <ExpandMore />}
-					</ListItemButton>
-
-					<Collapse
-						in={user}
-						timeout="auto"
-						unmountOnExit
-					>
-						<List
-							component="div"
-							disablePadding
+					{/* Role page list */}
+				<ListItem disablePadding>
+						<Link
+							to="/ListPage"
+							className="no-underline text-gray-100"
 						>
-							{/* Customer List in Super Admin */}
-							<Link
-								to="/CustomerList"
-								className="no-underline text-gray-100"
-							>
-								<ListItemButton sx={{ pl: 4 }}>
-									<ListItemIcon>
-										<PeopleAltIcon />
-									</ListItemIcon>
-									<ListItemText primary="Cusomer:List" />
-								</ListItemButton>
-							</Link>
+							<ListItemButton>
+								<ListItemIcon>
+									<ContactPageIcon />
+								</ListItemIcon>
+								<ListItemText primary="Page" />
+							</ListItemButton>
+						</Link>
+					</ListItem>
+					{/* Permission */}
+					<ListItem disablePadding>
+						<Link
+							to="/permission"
+							className="no-underline text-gray-100"
+						>
+							<ListItemButton>
+								<ListItemIcon>
+									<AdminPanelSettingsIcon />
+								</ListItemIcon>
+								<ListItemText primary="Permission" />
+							</ListItemButton>
+						</Link>
+					</ListItem>
 
-							<Link
-								to="/PaymentList"
-								className="no-underline text-gray-100"
-							>
-								<ListItemButton sx={{ pl: 4 }}>
-									<ListItemIcon>
-										<PaymentIcon />
-									</ListItemIcon>
-									<ListItemText primary="Payment:List" />
-								</ListItemButton>
-							</Link>
-						</List>
-					</Collapse>
-					{/* Role one to one */}
-					<ListItemButton>
-						<ListItemIcon>
-							<FolderSharedOutlinedIcon />
-						</ListItemIcon>
-						<ListItemText primary="Testing" />
-					</ListItemButton>
 					{/* Sale Role */}
+
 					<ListItemButton onClick={handleToggleSale}>
 						<ListItemIcon>
 							<InboxIcon />
@@ -190,7 +176,7 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 							disablePadding
 						>
 							<Link
-								to="/SaleList"
+								to="/SaleManagerList"
 								className="no-underline text-gray-100"
 							>
 								<ListItemButton sx={{ pl: 4 }}>
@@ -256,7 +242,6 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 							</Link>
 						</List>
 					</Collapse>
-
 					{/* Role Boost Person */}
 					<ListItemButton onClick={handleToggleBoostPerson}>
 						<ListItemIcon>
