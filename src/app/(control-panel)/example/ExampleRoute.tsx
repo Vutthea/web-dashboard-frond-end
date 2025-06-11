@@ -5,6 +5,7 @@ import en from './i18n/en';
 import tr from './i18n/tr';
 import ar from './i18n/ar';
 import authRoles from '@auth/authRoles';
+// import ViewPermission from '../permission-list/page-permissin/ViewPermission';
 //import Permission from '../permission-list/page-permissin/Permission';
 
 i18next.addResourceBundle('en', 'examplePage', en);
@@ -36,5 +37,7 @@ const PermissionRoute: FuseRouteItemType = {
 	element: <Permission />,
 	auth: authRoles.onlyGuest // Restrict access to superadmin only ,can be onlyGuest
 };
+//Route ViewPermissin
+
 const routes: FuseRouteItemType[] = [ExampleRoute, CreatePerRoute, PermissionRoute];
 export default routes;

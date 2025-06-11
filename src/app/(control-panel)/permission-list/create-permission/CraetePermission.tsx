@@ -23,12 +23,12 @@ function CreatePermission() {
 
 	return (
 		<>
-			<div>
-				<p>This is for Create Permission</p>
+			<div className="p-4  ">
+				<p className="text-2xl font-bold">This is for Create Permission</p>
 			</div>
 			<form
 				onSubmit={handleSubmit}
-				className="w-full mt-2 max-w-md mx-auto p-6 bg-white rounded-md shadow-md"
+				className="w-full mt-2  mx-auto p-6 bg-white rounded-md shadow-md"
 			>
 				<div className="mb-4">
 					<label
@@ -93,6 +93,12 @@ function CreatePermission() {
 						Create Permission
 					</button>
 				</Link>
+				<button
+					type="submit"
+					className=" mt-2 w-full bg-gray-300 text-red-500 font-semibold py-2 rounded-md hover:bg-gray-300 transition"
+				>
+					Cancel
+				</button>
 			</form>
 		</>
 	);

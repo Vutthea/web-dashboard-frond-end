@@ -124,12 +124,12 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 							component="div"
 							id="nested-list-subheader"
 						>
-							Nested List Items
+							Ninja Dashboard
 						</ListSubheader>
 					}
 				>
 					{/* Role page list */}
-				<ListItem disablePadding>
+					<ListItem disablePadding>
 						<Link
 							to="/ListPage"
 							className="no-underline text-gray-100"

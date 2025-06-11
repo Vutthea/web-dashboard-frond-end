@@ -18,23 +18,37 @@ function Permission() {
 			description: 'Allows editing of user roles',
 			createDate: '2025-06-05',
 			status: 'Inactive'
+		},
+		{
+			id: 3,
+			name: 'view all record',
+			description: 'Allows view of user roles',
+			createDate: '2025-08-05',
+			status: 'Active'
+		},
+		{
+			id: 4,
+			name: 'Can edit all  record',
+			description: 'Allows editing of sale roles',
+			createDate: '2025-03-14',
+			status: 'Active'
 		}
 		// Add more rows as needed
 	];
 	return (
 		<>
-			<div className="flex justify-between pl-4 pr-4 pt-2">
+			<div className="flex justify-between pl-4 pr-4 pt-6">
 				<div className="flex">
-					<AdminPanelSettingsIcon />
-					<p>Permission:List</p>
+					<AdminPanelSettingsIcon className="text-green-950" />
+					<p className="text-2xl font-semibold text-green-950 ">Permission:List</p>
 				</div>
 				<Link to="/CreatePermission">
-					<button className="bg-orange-500 font-bold p-2 text-white rounded-2xl ">Add New</button>
+					<button className="bg-gray-300 font-bold p-3 text-black rounded-2xl ">Add New</button>
 				</Link>
 			</div>
 
 			<div className="p-4">
-				<h2 className="text-xl font-semibold mb-4">Permission Table</h2>
+				<h2 className="text-xl font-semibold mb-2">Ninja Dashboard by permissin</h2>
 				<table className="w-full table-auto border border-gray-300">
 					<thead className="bg-gray-100">
 						<tr>
@@ -48,13 +62,16 @@ function Permission() {
 					</thead>
 					<tbody>
 						{permissions.map((perm, index) => (
-							<tr key={perm.id}>
+							<tr
+								key={perm.id}
+								className="border"
+							>
 								<td className="border px-4 py-2 text-center">{index + 1}</td>
-								<td className="border px-4 py-2">{perm.name}</td>
-								<td className="border px-4 py-2">{perm.description}</td>
-								<td className="border px-4 py-2 text-center">{perm.createDate}</td>
+								<td className=" px-4 py-2">{perm.name}</td>
+								<td className=" px-4 py-2">{perm.description}</td>
+								<td className=" px-4 py-2 text-center">{perm.createDate}</td>
 								<td
-									className={`border px-4 py-2 text-center font-semibold ${
+									className={` px-4 py-2 text-center font-semibold ${
 										perm.status === 'Active' ? 'text-green-600' : 'text-red-600'
 									}`}
 								>
