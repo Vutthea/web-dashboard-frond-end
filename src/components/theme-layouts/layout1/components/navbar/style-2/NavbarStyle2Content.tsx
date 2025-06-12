@@ -19,12 +19,13 @@ import InboxIcon from '@mui/icons-material/MoveToInbox';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import React from 'react';
-// import FolderSharedOutlinedIcon from '@mui/icons-material/FolderSharedOutlined';
-// import PaymentIcon from '@mui/icons-material/Payment';
-//Page List
 import ContactPageIcon from '@mui/icons-material/ContactPage';
 // permission
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+// saleManager
+import PersonIcon from '@mui/icons-material/Person';
+// sale person
+import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt';
 import { Link } from 'react-router';
 
 const Root = styled('div')(({ theme }) => ({
@@ -70,34 +71,9 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 	// 	setOpen(!open);
 	// 	setUser(!user);
 	// };
-	// const [user, setUser] = React.useState(true);
 
-	const [sale, setSale] = React.useState(true);
-	const [salePerson, setSalePerson] = React.useState(true);
-	const [boost, setBoost] = React.useState(true);
 	const [boostPerson, setBoostPerson] = React.useState(true);
-	// const [role, setRole] = React.useState(false);
 
-	// const handleUserClickRole = () => {
-	// 	setRole((prev) => !prev); // Toggle user active/inactive
-	// };
-	// const handleUserClick = () => {
-	// 	setUser((prev) => !prev); // Toggle user active/inactive
-	// };
-
-	const handleToggleSale = (e) => {
-		e.stopPropagation(); // Prevent triggering parent click (like user)
-		setSale((prev) => !prev); // Toggle sale submenu open/close
-	};
-	const handleToggleSalePerson = (e) => {
-		e.stopPropagation(); // Prevent triggering parent click (like user)
-		setSalePerson((prev) => !prev); // Toggle sale submenu open/close
-	};
-
-	const handleToggleBoost = (e) => {
-		e.stopPropagation(); // Prevent triggering parent click
-		setBoost((prev) => !prev); // Toggle boost submenu open/close
-	};
 	const handleToggleBoostPerson = (e) => {
 		e.stopPropagation();
 		setBoostPerson((prev) => !prev);
@@ -159,89 +135,47 @@ function NavbarStyle2Content(props: NavbarStyle2ContentProps) {
 
 					{/* Sale Role */}
 
-					<ListItemButton onClick={handleToggleSale}>
-						<ListItemIcon>
-							<InboxIcon />
-						</ListItemIcon>
-						<ListItemText primary="Sale Manager" />
-						{sale ? <ExpandLess /> : <ExpandMore />}
-					</ListItemButton>
-					<Collapse
-						in={sale}
-						timeout="auto"
-						unmountOnExit
-					>
-						<List
-							component="div"
-							disablePadding
+					<ListItem disablePadding>
+						<Link
+							to="/SaleManagerList"
+							className="no-underline text-gray-100"
 						>
-							<Link
-								to="/SaleManagerList"
-								className="no-underline text-gray-100"
-							>
-								<ListItemButton sx={{ pl: 4 }}>
-									<ListItemIcon></ListItemIcon>
-									<ListItemText primary="Sale:List" />
-								</ListItemButton>
-							</Link>
-						</List>
-					</Collapse>
+							<ListItemButton>
+								<ListItemIcon>
+									<PersonIcon />
+								</ListItemIcon>
+								<ListItemText primary="Sale Manager" />
+							</ListItemButton>
+						</Link>
+					</ListItem>
 					{/* Rule SalePerson  */}
-					<ListItemButton onClick={handleToggleSalePerson}>
-						<ListItemIcon>
-							<InboxIcon />
-						</ListItemIcon>
-						<ListItemText primary="SalePerson" />
-						{salePerson ? <ExpandLess /> : <ExpandMore />}
-					</ListItemButton>
-					<Collapse
-						in={salePerson}
-						timeout="auto"
-						unmountOnExit
-					>
-						<List
-							component="div"
-							disablePadding
+					<ListItem disablePadding>
+						<Link
+							to="/ListSalePerson"
+							className="no-underline text-gray-100"
 						>
-							<Link
-								to="/ListSalePerson"
-								className="no-underline text-gray-100"
-							>
-								<ListItemButton sx={{ pl: 4 }}>
-									<ListItemIcon></ListItemIcon>
-									<ListItemText primary="Sale:List" />
-								</ListItemButton>
-							</Link>
-						</List>
-					</Collapse>
+							<ListItemButton>
+								<ListItemIcon>
+									<PersonAddAltIcon />
+								</ListItemIcon>
+								<ListItemText primary="Sale Person" />
+							</ListItemButton>
+						</Link>
+					</ListItem>
 					{/* Booster Role */}
-					<ListItemButton onClick={handleToggleBoost}>
-						<ListItemIcon>
-							<InboxIcon />
-						</ListItemIcon>
-						<ListItemText primary="Boost Manager" />
-						{boost ? <ExpandLess /> : <ExpandMore />}
-					</ListItemButton>
-					<Collapse
-						in={boost}
-						timeout="auto"
-						unmountOnExit
-					>
-						<List
-							component="div"
-							disablePadding
+					<ListItem disablePadding>
+						<Link
+							to="/BoostList"
+							className="no-underline text-gray-100"
 						>
-							<Link
-								to="/BoostList"
-								className="no-underline text-gray-100"
-							>
-								<ListItemButton sx={{ pl: 4 }}>
-									<ListItemIcon></ListItemIcon>
-									<ListItemText primary="Boost:List" />
-								</ListItemButton>
-							</Link>
-						</List>
-					</Collapse>
+							<ListItemButton>
+								<ListItemIcon>
+									<AdminPanelSettingsIcon />
+								</ListItemIcon>
+								<ListItemText primary="Boost:Manager" />
+							</ListItemButton>
+						</Link>
+					</ListItem>
 					{/* Role Boost Person */}
 					<ListItemButton onClick={handleToggleBoostPerson}>
 						<ListItemIcon>
