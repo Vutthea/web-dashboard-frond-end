@@ -93,12 +93,14 @@ function CreatePermission() {
 						Create Permission
 					</button>
 				</Link>
-				<button
-					type="submit"
-					className=" mt-2 w-full bg-gray-300 text-red-500 font-semibold py-2 rounded-md hover:bg-gray-300 transition"
-				>
-					Cancel
-				</button>
+				<Link to="/permission">
+					<button
+						type="submit"
+						className=" mt-2 w-full bg-gray-300 text-red-500 font-semibold py-2 rounded-md hover:bg-gray-300 transition"
+					>
+						Cancel
+					</button>
+				</Link>
 			</form>
 		</>
 	);
